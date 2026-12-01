@@ -1,6 +1,7 @@
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from langchain.tools import tool
+from src.agents.tools.schema import CreateGoogleCalender
 import os
 
 class GoogleTool():
@@ -13,7 +14,7 @@ class GoogleTool():
         )   
         self.service = build("calendar", "v3", credentials=self.creds)
 
-    @tool()
+    @tool(args_schema=CreateGoogleCalender)
     def create_calendar_event(
             self,
             summary: str,
@@ -21,6 +22,9 @@ class GoogleTool():
             end_time: str,
             description: str = ""
     )->str:
+        """
+        Create calendar schedule.
+        """
         try:
 
             event_body = {

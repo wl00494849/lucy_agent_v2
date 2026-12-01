@@ -38,6 +38,9 @@ class Dockerd():
             container_id:str,
             tags:str
         ):
+        """
+        Start docker container
+        """
         async with httpx.AsyncClient(timeout=10,verify=False) as client:
             try:
                 respones = await client.post(
@@ -59,6 +62,9 @@ class Dockerd():
             container_id:str,
             tags:str
         ):
+        """
+        Stop docker container
+        """
         async with httpx.AsyncClient(timeout=10,verify=False) as client:
             try:
                 respones = await client.post(

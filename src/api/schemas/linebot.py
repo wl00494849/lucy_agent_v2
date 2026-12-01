@@ -1,5 +1,6 @@
 from pydantic import BaseModel
+from typing import Optional
 
 class LineBotRequest(BaseModel):
-    uid:str
-    prompt:str
+    uid:Optional[str]
+    prompt:Optional[str]

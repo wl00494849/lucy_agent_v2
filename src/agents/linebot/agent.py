@@ -18,6 +18,7 @@ class LineBotAgent():
             _dockerd.dockerd_containers_list,
             _dockerd.dockerd_start_container,
             _dockerd.dockerd_stop_container,
+            _google.create_calendar_event,
         ]
 
         self._langchain_llm = ChatOpenAI(
