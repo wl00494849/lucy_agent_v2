@@ -1,8 +1,9 @@
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
-from langchain.tools import tool
+from langchain_core.tools import StructuredTool
 from src.agents.tools.schema import CreateGoogleCalender
 import os
+import logging
 
 class GoogleTool():
     def __init__(self):
@@ -14,7 +15,11 @@ class GoogleTool():
         )   
         self.service = build("calendar", "v3", credentials=self.creds)
 
-    @tool(args_schema=CreateGoogleCalender)
+    def get_tools(self) -> list[StructuredTool]:
+        return [
+            StructuredTool.from_function(func=self.create_calendar_event, args_schema=CreateGoogleCalender),
+        ]
+
     def create_calendar_event(
             self,
             summary: str,
@@ -47,5 +52,8 @@ class GoogleTool():
             ).execute()
 
             return f"事件建立成功：{created_event.get('htmlLink')}"
-        except Exception as e:
-            return f"行事曆建立失敗:{e}"
+        except Exception as exc:
+            logging.exception(exc)
+            return f"行事曆建立失敗:{exc}"
+
+    

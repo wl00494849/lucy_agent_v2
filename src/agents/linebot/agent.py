@@ -14,11 +14,8 @@ class LineBotAgent():
         _google = GoogleTool()
 
         self.TOOL = [
-            _dockerd.dockerd_images_list,
-            _dockerd.dockerd_containers_list,
-            _dockerd.dockerd_start_container,
-            _dockerd.dockerd_stop_container,
-            _google.create_calendar_event,
+            *_dockerd.get_tools(),
+            *_google.get_tools()
         ]
 
         self._langchain_llm = ChatOpenAI(
@@ -27,6 +24,7 @@ class LineBotAgent():
             timeout=30,
             max_retries=3,
             temperature=0.3,
+            reasoning_effort="none"
         )
 
         self._agent = create_agent(
@@ -35,7 +33,7 @@ class LineBotAgent():
             tools=self.TOOL
         )
 
-    def ainvoke(self,prompt:str)->str:
+    async def ainvoke(self,prompt:str)->str:
 
         msg = {
             "messages": [
@@ -46,6 +44,6 @@ class LineBotAgent():
             ]
         }
 
-        result = self._agent.invoke(msg)
+        result = await self._agent.ainvoke(msg)
         response = result["messages"][-1].content
         return response

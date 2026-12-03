@@ -7,7 +7,7 @@ class DockerAction(BaseModel):
     """
 
     container_id:str = Field(description="Container ID")
-    action: Literal["start","stop"]= Field(description="Docker action")
+    tags:str = Field(description="Image tags")
 
 class CreateGoogleCalender(BaseModel):
     """
@@ -17,4 +17,4 @@ class CreateGoogleCalender(BaseModel):
     summary: str = Field(description="Calender schedule  summary")
     start_time: str = Field(description="Calender schedule Start Time (ISO 8601, including time zone)")
     end_time: str = Field(description="Calender schedule End Time (ISO 8601, including time zone)")
-    description: str = Field(description="Calender shcedule detail")
+    description: str = Field(default="", description="Calender shcedule detail")

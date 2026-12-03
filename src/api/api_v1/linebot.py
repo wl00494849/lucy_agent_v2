@@ -5,8 +5,8 @@ import httpx
 
 router = APIRouter()
 
-@router.get("/linebot-agent")
+@router.post("/linebot-agent")
 async def linebot_agent(param:LineBotRequest):
     agent = LineBotAgent()
-    response = agent.ainvoke(prompt=param.prompt)
+    response = await agent.ainvoke(prompt=param.prompt)
     return response
