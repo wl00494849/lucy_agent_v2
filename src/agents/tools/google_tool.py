@@ -2,12 +2,13 @@ from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from langchain_core.tools import StructuredTool
 from src.agents.tools.schema import CreateGoogleCalender
+from src.core.config import settings
 import os
 import logging
 
 class GoogleTool():
     def __init__(self):
-        self.USER_EMAIL = os.getenv("USER_GOOGLE_EMAIL")
+        self.USER_EMAIL = settings.USER_GOOGLE_EMAIL
         self.GOOGLE_APPLICATION_CREDENTIALS = os.getenv("GOOGLE_APPLICATION_CREDENTIALS") or "credentials.json"
         self.creds = service_account.Credentials.from_service_account_file(
             self.GOOGLE_APPLICATION_CREDENTIALS,
@@ -51,9 +52,7 @@ class GoogleTool():
                 sendUpdates="all"
             ).execute()
 
-            return f"事件建立成功：{created_event.get('htmlLink')}"
+            return f"Event created success：{created_event.get('htmlLink')}"
         except Exception as exc:
             logging.exception(exc)
-            return f"行事曆建立失敗:{exc}"
-
-    
+            return f"Event created failed:{exc}"

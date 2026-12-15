@@ -3,6 +3,7 @@ from langchain_openai import ChatOpenAI
 from src.core.config import settings
 from src.agents.tools.dockerd import Dockerd
 from src.agents.tools.google_tool import GoogleTool
+import logging
 
 class LineBotAgent():
     def __init__(
@@ -45,5 +46,6 @@ class LineBotAgent():
         }
 
         result = await self._agent.ainvoke(msg)
+        logging.info(result["messages"][-1].usage_metadata)
         response = result["messages"][-1].content
         return response
