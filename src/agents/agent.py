@@ -1,5 +1,6 @@
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI 
+from langchain.messages import ToolMessage,AIMessage
 from src.core.config import settings
 from src.agents.tools.dockerd import Dockerd
 from src.agents.tools.google_tool import GoogleTool
@@ -46,6 +47,20 @@ class LineBotAgent():
         }
 
         result = await self._agent.ainvoke(msg)
-        logging.info(result["messages"][-1].usage_metadata)
+        messages = result["messages"]
+
+        for message in messages:
+
+            if isinstance(message, AIMessage):
+                for tool_call in message.tool_calls:
+                    logging.info(f"Tool: {tool_call['name']}")
+                    logging.info(f"Param: {tool_call['args']}")
+
+            elif isinstance(message, ToolMessage):
+                logging.info(f"Tool: {message.name}")
+                logging.info(f"result: {message.content}")
+
+        logging.info(messages[-1].usage_metadata)
         response = result["messages"][-1].content
+
         return response
